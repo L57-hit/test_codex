@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>闪回收 | 二手手机回收与出售</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #627183;
+      --line: #d8e0e7;
+      --paper: #f7f9fb;
+      --panel: #ffffff;
+      --blue: #1967d2;
+      --green: #0f8a5f;
+      --yellow: #f5b942;
+      --red: #d94f45;
+      --shadow: 0 18px 45px rgba(28, 42, 56, .12);
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px clamp(18px, 5vw, 72px);
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid rgba(216, 224, 231, .8);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 8px 20px rgba(15, 138, 95, .25);
+    }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .nav-action {
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--ink);
+      font-weight: 700;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: calc(100vh - 65px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      padding: clamp(34px, 6vw, 78px) clamp(18px, 5vw, 72px) 34px;
+      background:
+        linear-gradient(90deg, rgba(247,249,251,.97) 0%, rgba(247,249,251,.78) 46%, rgba(226,236,244,.86) 100%),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80") center right / cover no-repeat;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin: 24px 0 0;
+      color: #415061;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .btn-ghost {
+      background: #fff;
+      border-color: var(--line);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 700px;
+      margin-top: 44px;
+    }
+
+    .trust-item {
+      padding: 14px;
+      border-left: 4px solid var(--green);
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .trust-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quote-box {
+      width: min(100%, 440px);
+      justify-self: end;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .quote-box p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #435263;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(25, 103, 210, .12);
+    }
+
+    .estimate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      padding: 18px;
+      background: #edf7f2;
+      border: 1px solid #c8eadb;
+      border-radius: 8px;
+    }
+
+    .estimate span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .estimate strong {
+      display: block;
+      color: var(--green);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    section {
+      padding: 72px clamp(18px, 5vw, 72px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .store-section {
+      background: #fff;
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #101820;
+    }
+
+    .carousel input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      animation: slideShow 15s infinite;
+      transition: transform .5s ease;
+    }
+
+    .slide {
+      position: relative;
+      width: 33.3333%;
+      min-height: clamp(360px, 56vw, 650px);
+      overflow: hidden;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      min-height: clamp(360px, 56vw, 650px);
+      display: block;
+      object-fit: cover;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(16,24,32,.72), rgba(16,24,32,.24) 54%, rgba(16,24,32,.08));
+    }
+
+    .slide-caption {
+      position: absolute;
+      z-index: 2;
+      left: clamp(22px, 5vw, 58px);
+      bottom: clamp(22px, 5vw, 58px);
+      max-width: 520px;
+      color: #fff;
+    }
+
+    .slide-caption strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: clamp(25px, 4vw, 42px);
+      line-height: 1.08;
+    }
+
+    .slide-caption span {
+      color: #dce6ef;
+      font-size: clamp(15px, 2vw, 18px);
+    }
+
+    .carousel-dots {
+      position: absolute;
+      z-index: 3;
+      right: clamp(18px, 4vw, 42px);
+      bottom: clamp(18px, 4vw, 42px);
+      display: flex;
+      gap: 10px;
+    }
+
+    .carousel-dots label {
+      width: 42px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .46);
+      cursor: pointer;
+    }
+
+    #store-1:checked ~ .slides {
+      transform: translateX(0);
+      animation: none;
+    }
+
+    #store-2:checked ~ .slides {
+      transform: translateX(-33.3333%);
+      animation: none;
+    }
+
+    #store-3:checked ~ .slides {
+      transform: translateX(-66.6666%);
+      animation: none;
+    }
+
+    #store-1:checked ~ .carousel-dots label:nth-child(1),
+    #store-2:checked ~ .carousel-dots label:nth-child(2),
+    #store-3:checked ~ .carousel-dots label:nth-child(3) {
+      background: #fff;
+    }
+
+    @keyframes slideShow {
+      0%, 28% {
+        transform: translateX(0);
+      }
+      33%, 61% {
+        transform: translateX(-33.3333%);
+      }
+      66%, 94% {
+        transform: translateX(-66.6666%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .phone-card {
+      min-height: 438px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(28, 42, 56, .07);
+    }
+
+    .phone-photo {
+      height: 230px;
+      margin: -4px -4px 14px;
+      background: #eef3f7;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .phone-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .phone-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta span {
+      padding: 5px 8px;
+      color: #425263;
+      background: #f0f4f7;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .small-btn {
+      min-height: 38px;
+      padding: 0 12px;
+      color: #fff;
+      background: var(--ink);
+      border: 0;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sell-band {
+      background: #17212b;
+      color: #fff;
+    }
+
+    .sell-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .sell-layout .section-head {
+      display: block;
+      margin: 0;
+    }
+
+    .sell-layout p {
+      color: #b8c4cf;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      padding: 22px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      color: #17212b;
+      background: var(--yellow);
+      border-radius: 8px;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service {
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 8px;
+    }
+
+    .service:nth-child(2) .service-icon {
+      background: var(--green);
+    }
+
+    .service:nth-child(3) .service-icon {
+      background: var(--red);
+    }
+
+    .service h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .service p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .source-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      padding: 32px clamp(18px, 5vw, 72px);
+      color: #cbd5df;
+      background: #101820;
+    }
+
+    .footer strong {
+      color: #fff;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      color: #eaf0f5;
+    }
+
+    @media (max-width: 1050px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-box {
+        justify-self: start;
+      }
+
+      .product-grid,
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sell-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 36px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .trust-row,
+      .product-grid,
+      .steps,
+      .service-grid,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 10px;
+      }
+
+      .carousel-dots {
+        left: clamp(22px, 5vw, 58px);
+        right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="闪回收首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z" fill="currentColor"/>
+        </svg>
+      </span>
+      闪回收
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#sell">我要回收</a>
+      <a href="#phones">严选二手机</a>
+      <a href="#store">门店环境</a>
+      <a href="#service">服务保障</a>
+      <a class="nav-action" href="#quote">立即估价</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">旧手机卖得放心，好手机买得清楚。</h1>
+        <p class="hero-copy">闪回收提供二手手机回收、验机、寄售和严选现货出售。在线估价，门店验机，当日打款，所有在售设备均有检测报告。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quote">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v18M6 9l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            卖旧机估价
+          </a>
+          <a class="btn btn-ghost" href="#phones">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M10 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            选购二手机
+          </a>
+        </div>
+        <div class="trust-row" aria-label="服务数据">
+          <div class="trust-item">
+            <strong>30 分钟</strong>
+            <span>门店快速验机报价</span>
+          </div>
+          <div class="trust-item">
+            <strong>180 天</strong>
+            <span>严选机质保服务</span>
+          </div>
+          <div class="trust-item">
+            <strong>98 项</strong>
+            <span>功能与外观检测</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quote-box" id="quote" aria-labelledby="quote-title">
+        <h2 id="quote-title">回收快速估价</h2>
+        <p>填写机型与状态，先拿参考价，再预约验机。</p>
+        <form class="form-grid">
+          <div class="field">
+            <label for="brand">手机品牌</label>
+            <select id="brand" name="brand">
+              <option>Apple iPhone</option>
+              <option>华为 HUAWEI</option>
+              <option>小米 Xiaomi</option>
+              <option>OPPO / vivo</option>
+              <option>三星 Samsung</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="model">具体型号</label>
+            <input id="model" name="model" placeholder="例如 iPhone 14 Pro 256G" />
+          </div>
+          <div class="field">
+            <label for="condition">成色状态</label>
+            <select id="condition" name="condition">
+              <option>95 新以上，无维修</option>
+              <option>9 成新，轻微使用痕迹</option>
+              <option>8 成新，有划痕或磕碰</option>
+              <option>功能正常，外观明显磨损</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phone">联系方式</label>
+            <input id="phone" name="phone" placeholder="手机号 / 微信号" />
+          </div>
+          <button class="btn btn-primary" type="button">获取回收报价</button>
+        </form>
+        <div class="estimate" aria-label="参考报价">
+          <div>
+            <span>热门机型平均回收价</span>
+            <strong>¥ 2,860</strong>
+          </div>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17 9 12l4 4 7-9" stroke="#0f8a5f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <section class="store-section" id="store" aria-labelledby="store-title">
+      <div class="section-head">
+        <h2 id="store-title">门店环境</h2>
+        <p>用 AI 绘制三张店内环境概念图，展示接待、检测、展示三个真实服务场景，让用户先看到到店体验。</p>
+      </div>
+      <div class="carousel" aria-label="门店环境轮播">
+        <input type="radio" name="store-slide" id="store-1" checked>
+        <input type="radio" name="store-slide" id="store-2">
+        <input type="radio" name="store-slide" id="store-3">
+        <div class="slides">
+          <figure class="slide">
+            <img src="https://image.pollinations.ai/prompt/photorealistic%20modern%20used%20smartphone%20recycling%20store%20interior%2C%20bright%20front%20desk%2C%20clean%20glass%20display%20counters%2C%20warm%20white%20lighting%2C%20Chinese%20retail%20shop%2C%20no%20text%2C%20no%20logo?width=1400&height=820&seed=1501&nologo=true" alt="明亮整洁的二手手机回收门店接待区">
+            <figcaption class="slide-caption">
+              <strong>透明接待区</strong>
+              <span>开放式前台与玻璃展柜，适合线上预约后快速到店确认。</span>
+            </figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://image.pollinations.ai/prompt/photorealistic%20smartphone%20inspection%20workbench%20inside%20a%20premium%20secondhand%20phone%20store%2C%20technician%20desk%2C%20diagnostic%20tools%2C%20organized%20devices%2C%20soft%20daylight%2C%20no%20text%2C%20no%20logo?width=1400&height=820&seed=1502&nologo=true" alt="二手手机检测工位和验机工具">
+            <figcaption class="slide-caption">
+              <strong>专业验机工位</strong>
+              <span>检测工具和设备分区陈列，突出功能检测、隐私清除与报价流程。</span>
+            </figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://image.pollinations.ai/prompt/photorealistic%20premium%20refurbished%20smartphone%20retail%20display%20wall%2C%20rows%20of%20phones%20in%20glass%20cases%2C%20minimal%20store%20interior%2C%20natural%20materials%2C%20soft%20ceiling%20lights%2C%20no%20text%2C%20no%20logo?width=1400&height=820&seed=1503&nologo=true" alt="严选二手手机展示墙和玻璃柜台">
+            <figcaption class="slide-caption">
+              <strong>严选展示区</strong>
+              <span>在售设备按品牌和成色展示，用户能直接对比外观、容量与价格。</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="carousel-dots" aria-label="切换门店环境图片">
+          <label for="store-1" aria-label="查看接待区"></label>
+          <label for="store-2" aria-label="查看验机区"></label>
+          <label for="store-3" aria-label="查看展示区"></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="phones" aria-labelledby="phones-title">
+      <div class="section-head">
+        <h2 id="phones-title">今日严选二手机</h2>
+        <p>每台手机都经过屏幕、摄像头、电池、主板、网络、Face ID / 指纹等检测，明码标价，支持到店自提或顺丰发货。</p>
+      </div>
+      <div class="product-grid">
+        <article class="phone-card">
+          <div class="phone-photo">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/IPhone_14_Pro_-_black.jpg?width=900" alt="真实照片：iPhone 14 Pro 黑色">
+          </div>
+          <h3>iPhone 14 Pro</h3>
+          <div class="meta">
+            <span>256G</span><span>深空黑</span><span>电池 91%</span>
+          </div>
+          <div class="price-row">
+            <span class="price">¥ 4,899</span>
+            <button class="small-btn" type="button">查看</button>
+          </div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-photo">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Huawei_Mate_60_(5).jpg?width=900" alt="真实照片：华为 Mate 60 后盖">
+          </div>
+          <h3>华为 Mate 60</h3>
+          <div class="meta">
+            <span>512G</span><span>雅川青</span><span>国行</span>
+          </div>
+          <div class="price-row">
+            <span class="price">¥ 4,299</span>
+            <button class="small-btn" type="button">查看</button>
+          </div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-photo">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%B0%8F%E7%B1%B314%20Pro%E5%92%8C%E5%B0%8F%E7%B1%B314%EF%BC%882024%E5%B9%B42%E6%9C%8820%E6%97%A5%EF%BC%89.jpg?width=900" alt="真实照片：小米 14 与小米 14 Pro">
+          </div>
+          <h3>小米 14</h3>
+          <div class="meta">
+            <span>12+256G</span><span>白色</span><span>99 新</span>
+          </div>
+          <div class="price-row">
+            <span class="price">¥ 2,999</span>
+            <button class="small-btn" type="button">查看</button>
+          </div>
+        </article>
+        <article class="phone-card">
+          <div class="phone-photo">
+            <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Vivo_X100.jpg?width=900" alt="真实照片：vivo X100">
+          </div>
+          <h3>vivo X100 Pro</h3>
+          <div class="meta">
+            <span>16+512G</span><span>辰夜黑</span><span>原装屏</span>
+          </div>
+          <div class="price-row">
+            <span class="price">¥ 3,699</span>
+            <button class="small-btn" type="button">查看</button>
+          </div>
+        </article>
+      </div>
+      <p class="source-note">门店环境图为 AI 生成概念图；手机图片使用真实照片，来源含 Wikimedia Commons。</p>
+    </section>
+
+    <section class="sell-band" id="sell" aria-labelledby="sell-title">
+      <div class="sell-layout">
+        <div class="section-head">
+          <h2 id="sell-title">卖旧机，只需要三步</h2>
+          <p>线上先估价，线下或邮寄复检确认，成交后当日打款。价格不满意可以取消交易，设备原路退回。</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3>提交机型</h3>
+            <p>选择品牌、容量、成色和故障情况，系统给出参考价。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3>专业验机</h3>
+            <p>工程师当面检测或录制拆包验机视频，项目公开透明。</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3>确认收款</h3>
+            <p>确认成交价后支持支付宝、微信、银行卡即时打款。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="service" aria-labelledby="service-title">
+      <div class="section-head">
+        <h2 id="service-title">买卖都有保障</h2>
+        <p>回收看重隐私和价格，购买看重真实和售后。闪回收把两件事分开做细，再放到同一个服务流程里。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 5 6v6c0 4.2 2.9 7.4 7 9 4.1-1.6 7-4.8 7-9V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>隐私清除</h3>
+          <p>回收前协助备份、退出账号、抹除数据，交易单据留档可查。</p>
+        </article>
+        <article class="service">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 11h8M8 15h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>检测报告</h3>
+          <p>在售二手机附带检测摘要，关键部件、维修记录、外观瑕疵清楚展示。</p>
+        </article>
+        <article class="service">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M6 3h12v18H6z" stroke="currentColor" stroke-width="2" />
+              <path d="M9 18h6M9 7h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>售后质保</h3>
+          <p>非人为功能故障提供质保服务，支持门店检测和寄修处理。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>闪回收</strong>
+      <span> · 二手手机回收、寄售、严选出售</span>
+    </div>
+    <div class="footer-links">
+      <a href="#quote">估价</a>
+      <a href="#phones">买手机</a>
+      <a href="#service">保障</a>
+    </div>
+  </footer>
+</body>
+</html>
